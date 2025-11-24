@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Conteúdo Grátis - Crie Posts em Segundos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-16">
+        <!-- Cabeçalho -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">
+                ✨ Gerador de Conteúdo Ilimitado
+            </h1>
+            <p class="text-xl text-gray-600">
+                Crie posts, emails e scripts de vendas em segundos - <strong>Totalmente Grátis</strong>
+            </p>
+        </div>
+
+        <!-- Gerador Funcional -->
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-8">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Input -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        O que você quer criar?
+                    </label>
+                    <select id="tipoConteudo" class="w-full p-3 border border-gray-300 rounded-lg mb-4">
+                        <option value="post_instagram">Post para Instagram</option>
+                        <option value="email_vendas">Email de Vendas</option>
+                        <option value="script_vendas">Script de Vendas</option>
+                        <option value="titulo_chamativo">Título Chamativo</option>
+                        <option value="copy_rapida">Copy Rápida</option>
+                    </select>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Assunto/Tema:
+                    </label>
+                    <input type="text" id="assunto" 
+                           placeholder="Ex: Curso de Marketing Digital, Produto de Beleza..."
+                           class="w-full p-3 border border-gray-300 rounded-lg mb-4">
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Tom de Voz:
+                    </label>
+                    <select id="tomVoz" class="w-full p-3 border border-gray-300 rounded-lg mb-4">
+                        <option value="profissional">Profissional</option>
+                        <option value="descontraido">Descontraído</option>
+                        <option value="urgente">Urgente</option>
+                        <option value="empatico">Empático</option>
+                    </select>
+
+                    <button onclick="gerarConteudo()" 
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                        🚀 Gerar Conteúdo Agora
+                    </button>
+                </div>
+
+                <!-- Output -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Seu Conteúdo Gerado:
+                    </label>
+                    <div id="resultado" class="w-full h-64 p-4 border border-gray-300 rounded-lg bg-gray-50 overflow-y-auto">
+                        <p class="text-gray-500 text-center py-16">
+                            Seu conteúdo aparecerá aqui...
+                        </p>
+                    </div>
+                    
+                    <div class="mt-4 flex gap-2">
+                        <button onclick="copiarConteudo()" 
+                                class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg transition duration-200">
+                            📋 Copiar
+                        </button>
+                        <button onclick="gerarNovamente()" 
+                                class="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded-lg transition duration-200">
+                            🔄 Gerar Outro
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Limitação Artificial (O Gatilho) -->
+        <div id="limiteAtingido" class="hidden max-w-4xl mx-auto mt-8 bg-yellow-50 border border-yellow-200 rounded-2xl p-6">
+            <div class="text-center">
+                <h3 class="text-xl font-bold text-yellow-800 mb-2">🚫 Limite de Uso Atingido</h3>
+                <p class="text-yellow-700 mb-4">
+                    Você gerou <span id="contadorUsos">3</span> conteúdos grátis! 
+                    Para continuar criando conteúdo ilimitado:
+                </p>
+                
+                <!-- Oferta -->
+                <div class="bg-white rounded-xl p-6 border-2 border-yellow-300">
+                    <h4 class="text-2xl font-bold text-gray-800 mb-2">Máquina de Conteúdo Ilimitado</h4>
+                    <div class="text-3xl font-bold text-green-600 mb-2">R$ 47/mês</div>
+                    <p class="text-gray-600 mb-4">ou R$ 297 à vista</p>
+                    
+                    <ul class="text-left text-gray-700 mb-6 space-y-2">
+                        <li>✅ Geradores Ilimitados</li>
+                        <li>✅ 50+ Modelos de Conteúdo</li>
+                        <li>✅ Suporte Prioritário</li>
+                        <li>✅ Atualizações Constantes</li>
+                    </ul>
+                    
+                    <a href="https://pay.hotmart.com/SEU_LINK" 
+                       class="block w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-lg text-center transition duration-200">
+                       🚀 QUERO ACESSO ILIMITADO!
+                    </a>
+                    
+                    <p class="text-xs text-gray-500 mt-4">
+                        ✅ 7 dias de garantia • 📧 Suporte 24/7
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Depoimentos -->
+        <div class="max-w-4xl mx-auto mt-16">
+            <h3 class="text-2xl font-bold text-center mb-8">Quem já usa e aprova:</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <p>"Gerava 20 posts em 10 minutos! Comprei na hora que vi funcionando."</p>
+                    <div class="font-semibold mt-3">- Carla, Social Media</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <p>"O email que gerei aqui converteu 3x mais que meus emails antigos."</p>
+                    <div class="font-semibold mt-3">- Ricardo, Vendedor</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <p>"Testei grátis e vi que valia cada centavo. Melhor investimento!"</p>
+                    <div class="font-semibold mt-3">- Fernando, Empreendedor</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let usos = 0;
+        const limiteGratuito = 3;
+
+        function gerarConteudo() {
+            const tipo = document.getElementById('tipoConteudo').value;
+            const assunto = document.getElementById('assunto').value || "marketing digital";
+            const tom = document.getElementById('tomVoz').value;
+            
+            usos++;
+            
+            // Conteúdo pré-definido (simulando IA)
+            const conteudos = {
+                post_instagram: `📱 POST INSTAGRAM (${tom.toUpperCase()}):
+
+✨ Descubra como ${assunto} pode transformar seus resultados!
+
+👉 [Benefício principal]
+👉 [Diferencial único] 
+👉 [Chamada para ação]
+
+💡 Dica: ${assunto} não precisa ser complicado!
+
+🔁 Salve este post!
+❤️ Compartilhe com quem precisa!
+📥 Comente "QUERO" que te envio mais datas!
+
+#${assunto.replace(/ /g, '')} #conteúdo #dica`,
+
+                email_vendas: `📧 EMAIL DE VENDAS (${tom.toUpperCase()}):
+
+Assunto: [URGENTE] O segredo sobre ${assunto} que ninguém te contou
+
+Prezado(a),
+
+Eu sei como é difícil [dor do cliente relacionada a ${assunto}]...
+
+Mas e se eu te disser que existe uma maneira simples de [benefício]?
+
+Aqui está como:
+
+1. [Solução prática 1]
+2. [Solução prática 2]  
+3. [Solução prática 3]
+
+[Chamada para ação clara]
+
+Atenciosamente,
+Seu nome`,
+
+                script_vendas: `📞 SCRIPT DE VENDAS (${tom.toUpperCase()}):
+
+"Olá [Nome], tudo bem?
+
+Eu vi que você tem interesse em ${assunto}...
+
+[Fazer pergunta qualificadora]
+
+Baseado no que me contou, tenho uma solução que pode te ajudar a [benefício específico].
+
+São apenas 3 passos:
+1. [Passo 1 simples]
+2. [Passo 2 simples]
+3. [Passo 3 simples]
+
+Teria 15 minutos para eu te explicar melhor?"
+
+[Lidar com objeções com naturalidade]`
+            };
+
+            document.getElementById('resultado').innerHTML = 
+                `<div class="whitespace-pre-line">${conteudos[tipo] || "Selecione um tipo válido."}</div>`;
+
+            // Mostrar limite após X usos
+            if (usos >= limiteGratuito) {
+                document.getElementById('contadorUsos').textContent = usos;
+                document.getElementById('limiteAtingido').classList.remove('hidden');
+            }
+        }
+
+        function copiarConteudo() {
+            const texto = document.getElementById('resultado').innerText;
+            navigator.clipboard.writeText(texto).then(() => {
+                alert('Conteúdo copiado! ✅');
+            });
+        }
+
+        function gerarNovamente() {
+            if (usos < limiteGratuito) {
+                gerarConteudo();
+            } else {
+                alert('Você atingiu o limite gratuito. Faça upgrade para continuar gerando! 🚀');
+            }
+        }
+    </script>
+</body>
+</html>
